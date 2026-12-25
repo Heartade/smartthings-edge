@@ -24,9 +24,10 @@ def prepare_tree(repo, base, source, tree):
     """Create a worktree with the PR head merged onto the pinned base."""
     if tree.exists():
         git(repo, 'worktree', 'remove', '--force', str(tree), check=False)
+    git(repo, 'worktree', 'prune')  # forget worktrees whose folders were deleted
     if git(repo, 'cat-file', '-e', source['head'] + '^{commit}', check=False).returncode:
         git(repo, 'fetch', 'origin', 'pull/%d/head' % source['pr'])
-    git(repo, 'worktree', 'add', '--detach', str(tree), base)
+    git(repo, '-c', 'core.autocrlf=false', 'worktree', 'add', '--detach', str(tree), base)
     merged = git(tree, '-c', 'user.name=catalog', '-c', 'user.email=catalog@invalid',
                  'merge', '--no-edit', '--no-ff', source['head'], check=False)
     if merged.returncode:
@@ -47,6 +48,14 @@ def main():
         raise RuntimeError('pr_sources.json base differs from generate.py REVISION')
     manifest_path = Path('tools/ac_catalog/manifest.json')
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))['protocols']
+    # Drop models whose PR was removed from pr_sources.json (merged or rejected upstream).
+    listed = {s['pr'] for s in config['sources']}
+    for entry in manifest:
+        for model in [m for m in entry['models'] if 'pr' in (m.get('source') or {}) and m['source']['pr'] not in listed]:
+            print('Removing', entry['protocol'], model['value'], 'from dropped PR #%d' % model['source']['pr'])
+            (args.output / (model['module'] + '.lua')).unlink(missing_ok=True)
+            entry['models'].remove(model)
+    manifest = [e for e in manifest if e['models']]
     for source in config['sources']:
         if args.only and source['pr'] not in args.only:
             continue
@@ -64,6 +73,10 @@ def main():
                       % (source['pr'], source['author'], source['head'][:10], config['base'][:10]))
         captured = g.generate(exe, protocols, models, work, args.output, set(source['capture']),
                               models_only=source['capture'], provenance=provenance)
+        missing = [(p, v) for p, values in source['capture'].items() for v in values
+                   if not any(e['protocol'] == p and any(m['value'] == v for m in e['models']) for e in captured)]
+        if missing:
+            raise RuntimeError('PR #%d captured nothing for %s' % (source['pr'], missing))
         record = {k: source[k] for k in ('pr', 'author', 'head', 'title')}
         for entry in captured:
             target = next((e for e in manifest if e['protocol'] == entry['protocol']), None)

@@ -28,7 +28,8 @@ def core_digest(core):
     src = core / 'decoder' / 'src'
     digest = hashlib.sha256()
     for path in sorted([*src.glob('*.c'), *src.glob('include/*.h')], key=lambda p: p.relative_to(core).as_posix()):
-        digest.update(path.relative_to(core).as_posix().encode() + b'\0' + path.read_bytes() + b'\0')
+        # Normalize CRLF so checkouts made with core.autocrlf=true hash the same.
+        digest.update(path.relative_to(core).as_posix().encode() + b'\0' + path.read_bytes().replace(b'\r\n', b'\n') + b'\0')
     return digest.hexdigest()
 
 def build(core, work, cc):
@@ -52,23 +53,46 @@ def load(path):
         matrix[i, :6] = head; matrix[i, 6:6 + len(durations)] = durations
     return matrix
 
-def describe(matrix, remote):
-    """Pick modes/fans whose power-on frames exist across the whole 16-30 C range."""
-    shaped = matrix[:, 1].reshape(DIMS)
-    if not np.all(shaped[:, :, :, 0] > 0):
+IREXT_MODE = [2, 0, 1, 4, 3]  # catalog auto,cool,heat,dry,fan -> IRext mode index
+
+def describe(matrix, remote, info):
+    """Advertise what IRext allows, and prove each advertised value changes the frame.
+
+    irext_capture.c already normalizes requests per mode (clamped setpoint,
+    nearest allowed fan) and reports the normalized values, so the model-wide
+    range/fan list is the primary mode's capability plus other modes' fans.
+    """
+    lengths = matrix[:, 1].reshape(DIMS)
+    if not np.all(lengths[:, :, :, 0] > 0):
         raise RuntimeError('IRext %d: missing power-off frames' % remote)
-    on = shaped[:, 6:21, :, 1]  # temps 16..30, power on
-    has = on.reshape(5, 15, 4, -1).min(axis=(1, 3)) > 0  # [mode][fan]
-    primary = 1 if has[1].any() else int(has.sum(axis=1).argmax())
-    fans = [f for f in range(4) if has[primary, f]]
-    modes = [m for m in range(5) if fans and all(has[m, f] for f in fans)]
+    frames = matrix.reshape(tuple(DIMS) + (matrix.shape[1],))
+    caps = [info['modes'][IREXT_MODE[m]] for m in range(5)]
+    modes = [m for m in range(5) if info['mode_mask'] >> IREXT_MODE[m] & 1 and lengths[m, :, :, 1].min() > 0]
     if not modes:
         raise RuntimeError('IRext %d: no usable mode' % remote)
-    reshaped = matrix.reshape(tuple(DIMS) + (matrix.shape[1],))
+    ranged = [m for m in modes if caps[m]['temp_min'] >= 0]
+    primary = 1 if 1 in ranged else (ranged[0] if ranged else modes[0])
+    lo, hi = (caps[primary]['temp_min'], caps[primary]['temp_max']) if caps[primary]['temp_min'] >= 0 else (16, 30)
+    fan_bits = 0
+    for m in modes: fan_bits |= caps[m]['speed_mask']
+    fans = [f for f in range(4) if fan_bits >> f & 1] or [0]
+    def frame(m, t, f):  # power on, swing off, previous power on
+        return frames[m, t - 10, f, 1, 0, 0, 1, 0, 0].tobytes()
+    for m in modes:
+        cap = caps[m]
+        allowed = [f for f in range(4) if cap['speed_mask'] >> f & 1]
+        f0 = allowed[0] if allowed else 0
+        if cap['temp_min'] >= 0:
+            temps = range(cap['temp_min'], cap['temp_max'] + 1)
+            if len({frame(m, t, f0) for t in temps}) != len(temps):
+                raise RuntimeError('IRext %d mode %d: duplicate frames inside %d-%d C' % (remote, m, cap['temp_min'], cap['temp_max']))
+        if len(allowed) > 1:
+            t0 = min(max(24, cap['temp_min']), cap['temp_max']) if cap['temp_min'] >= 0 else 24
+            if len({frame(m, t0, f) for f in allowed}) != len(allowed):
+                raise RuntimeError('IRext %d mode %d: duplicate frames across fans %s' % (remote, m, allowed))
+    reshaped = frames
     vertical = not np.array_equal(np.take(reshaped, 0, axis=4), np.take(reshaped, 1, axis=4))
-    dropped = [g_mode for g_mode in range(5) if has[g_mode].any() and g_mode not in modes]
-    return {'min': 16, 'max': 30, 'modes': modes, 'fans': fans, 'vertical': vertical,
-            'horizontal': False}, dropped
+    return {'min': lo, 'max': hi, 'modes': modes, 'fans': fans, 'vertical': vertical, 'horizontal': False}, caps
 
 def reduce(matrix, remote):
     graph = g.Graph(DIMS)
@@ -111,9 +135,10 @@ def main():
         elif hashes.get(str(remote)) != bin_hash:
             raise RuntimeError('IRext binary %d differs from irext_sources.json' % remote)
         raw = work / ('remote_%d.bin' % remote)
-        subprocess.run([str(exe), str(binary), str(raw)], check=True, stdout=subprocess.DEVNULL)
+        caps_path = work / ('remote_%d.json' % remote)
+        subprocess.run([str(exe), str(binary), str(raw), str(caps_path)], check=True, stdout=subprocess.DEVNULL)
         matrix = load(raw)
-        info, dropped = describe(matrix, remote)
+        info, caps = describe(matrix, remote, json.loads(caps_path.read_text(encoding='utf-8')))
         roots, nodes = reduce(matrix, remote)
         module = 'irext_%d' % remote
         text = ('-- Generated from IRext decoder %s and %s/irda_new_ac_%d.bin; EXPERIMENTAL. '
@@ -121,7 +146,7 @@ def main():
         text += g.lua_graph_data(DIMS, roots, nodes)
         (args.output / (module + '.lua')).write_bytes(text.encode('utf-8'))
         captured[remote] = (raw, matrix, info, len(nodes), len(text), bin_hash)
-        print('IRext', remote, 'modes', info['modes'], 'fans', info['fans'], 'dropped modes', dropped,
+        print('IRext', remote, 'modes', info['modes'], 'fans', info['fans'], 'C', info['min'], info['max'],
               'nodes', len(nodes), 'Lua bytes', len(text), flush=True)
     manifest_path = Path('tools/ac_catalog/manifest.json')
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))['protocols']

@@ -54,12 +54,14 @@ def catalog(src):
     return protocols, macros, models
 
 def source_digest(upstream):
-    """Hash every upstream file that the native capture build can read."""
+    """Hash every upstream file that the native capture build can read.
+
+    CRLF is normalized so a checkout made with core.autocrlf=true still matches."""
     paths=sorted([*upstream.joinpath('src').glob('*.cpp'),*upstream.joinpath('src').glob('*.h'),
       upstream/'test/IRsend_test.h'],key=lambda p:p.relative_to(upstream).as_posix())
     digest=hashlib.sha256()
     for path in paths:
-        digest.update(path.relative_to(upstream).as_posix().encode()+b'\0'+path.read_bytes()+b'\0')
+        digest.update(path.relative_to(upstream).as_posix().encode()+b'\0'+path.read_bytes().replace(b'\r\n',b'\n')+b'\0')
     return digest.hexdigest()
 
 def verify_source(upstream):

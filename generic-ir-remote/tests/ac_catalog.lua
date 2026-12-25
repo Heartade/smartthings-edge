@@ -70,6 +70,18 @@ assert(table.concat(experimental, ",") == "BLUESTAR/0,DAIKIN200/0,GREE/4," ..
 local samsung = registry.describe("irac-irext-samsung", 10007)
 assert(table.concat(samsung.modes, ",") == "cool,heat")
 assert(table.concat(samsung.swing_modes, ",") == "off")
+-- Ranges come from IRext's own capability report: 10007 allows only auto fan,
+-- 3237 forbids cool below 19 C (those setpoints used to send default bits).
+assert(table.concat(samsung.fan_modes, ",") == "auto")
+assert(samsung.min_temperature == 18 and samsung.max_temperature == 30)
+local s3237 = registry.describe("irac-irext-samsung", 3237)
+assert(s3237.min_temperature == 19 and s3237.max_temperature == 30)
+-- A fan speed the mode forbids is normalized and reported (25096 Fan mode has
+-- no auto speed), so the UI shows what was actually sent.
+local fan_mode = select(1, registry.encode("irac-irext-samsung", state.initial(), { power = true,
+  mode = "fan", temperature = 24, fan = "auto", swing_vertical = "off", swing_horizontal = "off" },
+  25096, { power = true, swing_vertical = "off", swing_horizontal = "off" }))
+assert(fan_mode and fan_mode.fan == "low", "expected normalized fan, got " .. tostring(fan_mode and fan_mode.fan))
 local cool = { power = true, mode = "cool", temperature = 24, fan = "auto",
   swing_vertical = "off", swing_horizontal = "off" }
 local from_off = select(2, registry.encode("irac-irext-samsung", state.initial(), cool, 25096,

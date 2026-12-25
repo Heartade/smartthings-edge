@@ -1153,9 +1153,9 @@
           "name": "IRext 2807",
           "module": "irext_2807",
           "rows": 7360,
-          "nodes": 48,
-          "bytes": 2736,
-          "sha256": "4c49f4c8c1ae93745dc5bd88e1a025adac2f653b0cc95bd21f04a4a18fd190d7",
+          "nodes": 53,
+          "bytes": 2851,
+          "sha256": "d86a099872f73129c21d328f2505ede39145d81239923b27936529053bc1923a",
           "capture": "irext",
           "source": {
             "type": "irext",
@@ -1189,9 +1189,9 @@
           "name": "IRext 3022",
           "module": "irext_3022",
           "rows": 7360,
-          "nodes": 54,
-          "bytes": 2873,
-          "sha256": "7f35dcd9df2c631a4a0284b4bd7bf28a907c0627c1a3113542075b4f7506b6a7",
+          "nodes": 55,
+          "bytes": 2884,
+          "sha256": "6db9ba85d2b296b038d06a6115e617ecc1f691dda1c72d5f78219bc56861a2a8",
           "capture": "irext",
           "source": {
             "type": "irext",
@@ -1204,7 +1204,7 @@
           }
         },
         {
-          "min": 16,
+          "min": 18,
           "max": 30,
           "modes": [
             0,
@@ -1225,9 +1225,9 @@
           "name": "IRext 3327",
           "module": "irext_3327",
           "rows": 7360,
-          "nodes": 21,
-          "bytes": 1376,
-          "sha256": "d0ca18067a4f753aeb730bd036dccc8496b7c11b960cfb0863d20a67fcd13d5f",
+          "nodes": 26,
+          "bytes": 1421,
+          "sha256": "d42d10787c4b757eb7750f805d705afd202b93df10d9764c6c5475c5a424effb",
           "capture": "irext",
           "source": {
             "type": "irext",
@@ -1240,7 +1240,7 @@
           }
         },
         {
-          "min": 16,
+          "min": 17,
           "max": 30,
           "modes": [
             0,
@@ -1261,9 +1261,9 @@
           "name": "IRext 11272",
           "module": "irext_11272",
           "rows": 7360,
-          "nodes": 41,
-          "bytes": 2393,
-          "sha256": "87aa938d1f69ce4d10b41067b1c877c7a0d998e9714261452381257c53eceac9",
+          "nodes": 40,
+          "bytes": 2154,
+          "sha256": "e691ae5a07c760f18a6c5f609a863d94fff77577a0f34d2a2cbe1f70aaa0071d",
           "capture": "irext",
           "source": {
             "type": "irext",
@@ -1302,9 +1302,9 @@
           "name": "IRext 2807",
           "module": "irext_2807",
           "rows": 7360,
-          "nodes": 48,
-          "bytes": 2736,
-          "sha256": "4c49f4c8c1ae93745dc5bd88e1a025adac2f653b0cc95bd21f04a4a18fd190d7",
+          "nodes": 53,
+          "bytes": 2851,
+          "sha256": "d86a099872f73129c21d328f2505ede39145d81239923b27936529053bc1923a",
           "capture": "irext",
           "source": {
             "type": "irext",
@@ -1317,7 +1317,7 @@
           }
         },
         {
-          "min": 16,
+          "min": 19,
           "max": 30,
           "modes": [
             0,
@@ -1338,9 +1338,9 @@
           "name": "IRext 3237",
           "module": "irext_3237",
           "rows": 7360,
-          "nodes": 47,
-          "bytes": 2530,
-          "sha256": "c51fd798a4f307038ee4c2803a8ec599703dbe9de38e9af3f0c1702adbad3149",
+          "nodes": 51,
+          "bytes": 2637,
+          "sha256": "794a2781f0d68335e1c6e169986ae1fcc53b3fa7500d38a97f5782951dad517b",
           "capture": "irext",
           "source": {
             "type": "irext",
@@ -1373,8 +1373,8 @@
           "module": "irext_7202",
           "rows": 7360,
           "nodes": 40,
-          "bytes": 1398,
-          "sha256": "87f7060e3385a8b683edfb185b3fab92bdfc53acbf925f3dbab4d55e24e30205",
+          "bytes": 1392,
+          "sha256": "e701d2b7d68596fc37ce336033176017e000cb902fb931f6ce5f2514eb579469",
           "capture": "irext",
           "source": {
             "type": "irext",
@@ -1387,17 +1387,14 @@
           }
         },
         {
-          "min": 16,
+          "min": 18,
           "max": 30,
           "modes": [
             1,
             2
           ],
           "fans": [
-            0,
-            1,
-            2,
-            3
+            0
           ],
           "vertical": false,
           "horizontal": false,
@@ -1405,9 +1402,9 @@
           "name": "IRext 10007",
           "module": "irext_10007",
           "rows": 7360,
-          "nodes": 45,
-          "bytes": 1895,
-          "sha256": "5967e05963830e2b89be9bdfda041e18083cfd12fbc9a07a76c9fd5358132cf2",
+          "nodes": 49,
+          "bytes": 1897,
+          "sha256": "3818c474990cc3a4e617df0d4f865f2dd2eb2afcf6958e87bcf9752c11324de0",
           "capture": "irext",
           "source": {
             "type": "irext",
@@ -1441,9 +1438,9 @@
           "name": "IRext 11842",
           "module": "irext_11842",
           "rows": 7360,
-          "nodes": 51,
-          "bytes": 2673,
-          "sha256": "05243a45ce30803e82ea119aa1aaa3b37cd43bb79868be0ef81def4d95446d95",
+          "nodes": 55,
+          "bytes": 2745,
+          "sha256": "5f87aa9bbe8272726f1b89f8346c71c7bae03a1470d6d303359cb8d7d40bea31",
           "capture": "irext",
           "source": {
             "type": "irext",
@@ -1477,9 +1474,9 @@
           "name": "IRext 25096",
           "module": "irext_25096",
           "rows": 7360,
-          "nodes": 66,
-          "bytes": 2884,
-          "sha256": "c0c644b85c8771ebc1d145d2c56403b4ceaf801038a221f282da4d5313a8492d",
+          "nodes": 69,
+          "bytes": 2963,
+          "sha256": "4a87d53571a65b9c1364ac7fc7f484aac61884329883eb121792bfa5b904784b",
           "capture": "irext",
           "source": {
             "type": "irext",

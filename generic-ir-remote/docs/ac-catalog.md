@@ -110,7 +110,7 @@ PR code is unreviewed and may change or be rejected; a merged-tree hash in
 `pr_sources.json` makes regeneration fail if a PR head changes. Within a PR
 only the listed protocol/model is captured, so pinned choices (for example
 GREE models 1–3) never change. Drop an entry when upstream merges or rejects
-its PR. Reproduce the PR captures after the base catalog, using the same work
+its PR: the next `generate_pr.py` run removes that PR's models and Lua files. Reproduce the PR captures after the base catalog, using the same work
 directory and a git clone of upstream:
 
 ```sh
@@ -126,17 +126,17 @@ remote and builds full-state frames with a C decoder.
 `tools/ac_catalog/irext_sources.json`, and reduces them to the same Lua graphs.
 `verify.py` checks them like every other model.
 
-| Selector label | IRext remote file | Modes |
-| --- | --- | --- |
-| `Samsung #2807` / `Daewoo #2807` | `irda_new_ac_2807.bin` (shared by both brands) | all five |
-| `Samsung #3237` | `irda_new_ac_3237.bin` | all five |
-| `Samsung #7202` | `irda_new_ac_7202.bin` | cool, heat, dry |
-| `Samsung #10007` | `irda_new_ac_10007.bin` | cool, heat |
-| `Samsung #11842` | `irda_new_ac_11842.bin` | all five |
-| `Samsung #25096` | `irda_new_ac_25096.bin` | all five |
-| `Daewoo #3022` | `irda_new_ac_3022.bin` | all five |
-| `Daewoo #3327` | `irda_new_ac_3327.bin` | all five |
-| `Daewoo #11272` | `irda_new_ac_11272.bin` | all five |
+| Selector label | IRext remote file | Modes | Setpoint (cool) | Fan |
+| --- | --- | --- | --- | --- |
+| `Samsung #2807` / `Daewoo #2807` | `irda_new_ac_2807.bin` (shared by both brands) | all five | 16–30 °C | 4 speeds |
+| `Samsung #3237` | `irda_new_ac_3237.bin` | all five | 19–30 °C | 4 speeds |
+| `Samsung #7202` | `irda_new_ac_7202.bin` | cool, heat, dry | 16–30 °C | 4 speeds |
+| `Samsung #10007` | `irda_new_ac_10007.bin` | cool, heat | 18–30 °C | auto only |
+| `Samsung #11842` | `irda_new_ac_11842.bin` | all five | 16–30 °C | 4 speeds |
+| `Samsung #25096` | `irda_new_ac_25096.bin` | all five | 16–30 °C | 4 speeds |
+| `Daewoo #3022` | `irda_new_ac_3022.bin` | all five | 16–30 °C | 4 speeds |
+| `Daewoo #3327` | `irda_new_ac_3327.bin` | all five | 18–30 °C | 4 speeds |
+| `Daewoo #11272` | `irda_new_ac_11272.bin` | all five | 17–30 °C | 4 speeds |
 
 Labels end in `[exp. IRext]` (Korean `[실험 IRext]`); the model number is the
 IRext remote number. These remotes were chosen because their frames match no
@@ -145,8 +145,16 @@ LG remotes, which overlap the catalog's LG 28-bit family, are excluded.
 
 Boundaries:
 
-- Setpoints are 16–30 °C. A mode is offered only if every listed fan speed has
-  frames across that range.
+- Modes, setpoint ranges and fan speeds come from IRext's own capability report
+  for each remote file (`get_supported_mode`, `get_temperature_range`,
+  `get_supported_wind_speed`). IRext silently keeps default bits for forbidden
+  values, so the generator also requires every advertised setpoint and fan speed
+  to produce a distinct frame, and fails otherwise.
+- Per-mode limits are normalized like IRremoteESP8266's setters. A setpoint
+  outside a mode's range is clamped, and a forbidden fan speed becomes the nearest
+  allowed one (for example Fan mode often has no auto speed). The hub reports the
+  normalized state. Modes that ignore temperature or fan speed report the request
+  unchanged or auto. Power off works from any mode.
 - Turning the unit on sends IRext's Power-key frame. Changes while it is on send
   the Mode-key frame, which carries the full state. Off sends the Power-key frame.
 - IRext's swing is key-driven, so these choices offer no swing control.
