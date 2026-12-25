@@ -4,7 +4,7 @@ An experimental SmartThings Edge driver for TS1201-compatible Zigbee IR blasters
 
 ## Status
 
-The driver includes exact learned-state control and a generated catalog covering all 66 common AC protocol identifiers in the pinned IRremoteESP8266 revision (91 protocol/model combinations). These are software encoder choices, not 91 hardware-verified appliance models. AC children expose power, AC mode, one target-temperature slider, fan speed, and supported swing directions. Native SmartThings AC modes label `dry` as **제습** in Korean. The catalog remains experimental pending physical AC/blaster checks. TV children use the native keypad and can learn individual signals; fan and generic switch children learn power actions.
+The driver includes exact learned-state control and a generated catalog covering all 66 common AC protocol identifiers in the pinned IRremoteESP8266 revision (91 protocol/model combinations), plus 4 experimental choices from open upstream pull requests (labeled `[exp. @author]`) and 10 experimental Samsung/Daewoo remotes from IRext (labeled `[exp. IRext]`). These are software encoder choices, not 105 hardware-verified appliance models. AC children expose power, AC mode, one target-temperature slider, fan speed, and supported swing directions. Native SmartThings AC modes label `dry` as **제습** in Korean. The catalog remains experimental pending physical AC/blaster checks. TV children use the native keypad and can learn individual signals; fan and generic switch children learn power actions.
 
 Use the **AC protocol / model** selector on the AC device screen. Each option combines the protocol and its known remote variant, such as **LG2 2: AKB75215403**. Choose **Learn AC states** when no listed variant matches. See the [model table](docs/ac-catalog-models.md) and [catalog scope, limits and rebuilding](docs/ac-catalog.md).
 
@@ -87,7 +87,7 @@ lua tests/edge_lifecycle.lua
 lua tests/edge_child_control.lua
 ```
 
-The SDK test files cover complete on/off payload transfers for all 91 generated protocol/model choices, AC controls, transfer-state persistence and profile migration. They do not confirm physical AC reception. Run the checks for the exact source revision being released; waveform comparisons and software tests are not hardware certification. See the [release checklist](docs/public-release.md).
+The SDK test files cover complete on/off payload transfers for all 105 generated protocol/model choices, AC controls, transfer-state persistence and profile migration. They do not confirm physical AC reception. Run the checks for the exact source revision being released; waveform comparisons and software tests are not hardware certification. See the [release checklist](docs/public-release.md).
 
 ### Package and install on a development hub
 
@@ -127,7 +127,7 @@ On learned-state AC children, **AC protocol / model** defaults to **Learn AC sta
 
 Selecting a complete protocol/model replaces the learning controls with the regular AC controls. **Learning is not required** for listed variants. Select the remote variant rather than assuming every AC from a brand uses the same protocol.
 
-See the [generated model table](docs/ac-catalog-models.md) for all 91 choices,
+See the [generated model table](docs/ac-catalog-models.md) for all 105 choices,
 their temperature ranges and upstream model identifiers. Every choice remains
 experimental. The catalog applies upstream protocol restrictions, including
 mode-specific setpoints and fan defaults, and rejects unsupported combinations
@@ -226,7 +226,7 @@ the creation/learning capabilities and install:
 smartthings edge:drivers:package . --install
 ```
 
-See the [AC protocol catalog](docs/ac-catalog.md) for its 91 protocol/model
+See the [AC protocol catalog](docs/ac-catalog.md) for its 105 protocol/model
 choices and the [coverage review](docs/ac-protocol-coverage.md) for remaining
 raw-only formats. The former standalone encoder choices have been removed;
 existing saved selections migrate to the closest generated catalog variant.

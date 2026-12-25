@@ -19,6 +19,9 @@ local capability = {
   thermostatMode = { ID = "thermostatMode" }
 }
 local driver_object = { run = function() end }
+package.preload["st.zigbee.defaults"] = function()
+  return { register_for_default_handlers = function() end }
+end
 package.preload["st.zigbee"] = function()
   return function(_, t) template = t; return driver_object end
 end

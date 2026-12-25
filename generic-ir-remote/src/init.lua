@@ -455,7 +455,6 @@ local function zosung_message(driver, device, zb_rx)
           target.device.log.warn("Could not save learned IR code: " .. tostring(err))
         end
       end
-      end
     else
       device.log.warn("IR capture completed without a child action target")
     end

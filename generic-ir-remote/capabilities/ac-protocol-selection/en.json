@@ -24,6 +24,9 @@
           "irac_argo_m2": {
             "label": "ARGO 2: SAC_WREM3"
           },
+          "irac_bluestar_m0": {
+            "label": "BLUESTAR [exp. @Yureien]"
+          },
           "irac_bosch144_m0": {
             "label": "BOSCH144"
           },
@@ -53,6 +56,9 @@
           },
           "irac_daikin2_m0": {
             "label": "DAIKIN2"
+          },
+          "irac_daikin200_m0": {
+            "label": "DAIKIN200 [exp. @Saitejjampula]"
           },
           "irac_daikin216_m0": {
             "label": "DAIKIN216"
@@ -105,6 +111,9 @@
           "irac_gree_m3": {
             "label": "GREE 3: YX1FSF"
           },
+          "irac_gree_m4": {
+            "label": "GREE 4: YAPOFB14 [exp. @shirok1]"
+          },
           "irac_haier_ac_m0": {
             "label": "HAIER AC"
           },
@@ -140,6 +149,39 @@
           },
           "irac_hitachi_ac424_m0": {
             "label": "HITACHI AC424"
+          },
+          "irac_irext_daewoo_m2807": {
+            "label": "Daewoo #2807 [exp. IRext]"
+          },
+          "irac_irext_daewoo_m3022": {
+            "label": "Daewoo #3022 [exp. IRext]"
+          },
+          "irac_irext_daewoo_m3327": {
+            "label": "Daewoo #3327 [exp. IRext]"
+          },
+          "irac_irext_daewoo_m11272": {
+            "label": "Daewoo #11272 [exp. IRext]"
+          },
+          "irac_irext_samsung_m2807": {
+            "label": "Samsung #2807 [exp. IRext]"
+          },
+          "irac_irext_samsung_m3237": {
+            "label": "Samsung #3237 [exp. IRext]"
+          },
+          "irac_irext_samsung_m7202": {
+            "label": "Samsung #7202 [exp. IRext]"
+          },
+          "irac_irext_samsung_m10007": {
+            "label": "Samsung #10007 [exp. IRext]"
+          },
+          "irac_irext_samsung_m11842": {
+            "label": "Samsung #11842 [exp. IRext]"
+          },
+          "irac_irext_samsung_m25096": {
+            "label": "Samsung #25096 [exp. IRext]"
+          },
+          "irac_islandaire_ac_m0": {
+            "label": "ISLANDAIRE AC [exp. @ipopov]"
           },
           "irac_kelon_m0": {
             "label": "KELON"

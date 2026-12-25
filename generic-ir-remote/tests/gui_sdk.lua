@@ -36,6 +36,7 @@ local function device(id, model, caps)
   local d = { id = id, model = model, fields = {}, events = {}, warnings = {}, preferences = {} }
   d.get_field = function(_, key) return d.fields[key] end
   d.set_field = function(_, key, value) d.fields[key] = value end
+  d.try_update_metadata = function() end
   d.supports_capability = function(_, cap) return caps[cap.ID] == true end
   d.emit_event = function(_, event)
     assert(caps[event.capability.ID], "event emitted for unsupported capability")
@@ -51,7 +52,7 @@ parent.get_child_by_parent_assigned_key = function(_, key) return existing[key] 
 local function child(id, ac)
   local caps = { [ids.irLearning] = true, switch = true, refresh = true }
   if ac then
-    for _, key in ipairs({ ids.acSelection, ids.acLearningSetup, "airConditionerMode", "temperatureSetpoint", "fanMode", "fanOscillationMode" }) do caps[key] = true end
+    for _, key in ipairs({ ids.acProtocolSelection, ids.acLearningSetup, "airConditionerMode", "temperatureSetpoint", "fanMode", "fanOscillationMode" }) do caps[key] = true end
   end
   local d = device(id, ac and "ac-protocol" or "remote-tv", caps)
   d.get_parent_device = function() return parent end
@@ -190,7 +191,7 @@ protocol_ac.preferences.acProtocol = "irac_whirlpool_ac"
 protocol_ac.preferences.acModel = 1
 template.lifecycle_handlers.init(driver, protocol_ac)
 assert(protocol_ac.fields.ac_protocol_selection == "irac_whirlpool_ac_m1")
-assert(protocol_ac.events[ids.acSelection .. ".selection"] == "irac_whirlpool_ac_m1")
+assert(protocol_ac.events[ids.acProtocolSelection .. ".selection"] == "irac_whirlpool_ac_m1")
 local before_protocol = #sent
 command(protocol_ac, ids.irLearning, "learn")
 assert(#sent == before_protocol) -- A selected protocol disables learning.
@@ -219,11 +220,11 @@ lg2_ac.preferences.acModel = 2
 template.lifecycle_handlers.init(driver, lg2_ac)
 assert(lg2_ac.fields.ac_protocol_selection == "irac_lg2_m2")
 local selector_sends = #sent
-command(lg2_ac, ids.acSelection, "setSelection", {selection = "irac_lg2_m3"})
+command(lg2_ac, ids.acProtocolSelection, "setSelection", {selection = "irac_lg2_m3"})
 assert(lg2_ac.fields.ac_protocol_selection == "irac_lg2_m3")
-assert(lg2_ac.events[ids.acSelection .. ".selection"] == "irac_lg2_m3")
+assert(lg2_ac.events[ids.acProtocolSelection .. ".selection"] == "irac_lg2_m3")
 assert(#sent == selector_sends) -- Changing the protocol/model never transmits IR.
-command(lg2_ac, ids.acSelection, "setSelection", {selection = "irac_lg2_m2"})
+command(lg2_ac, ids.acProtocolSelection, "setSelection", {selection = "irac_lg2_m2"})
 local before_lg2 = #sent
 command(lg2_ac, "switch", "on")
 assert(#sent == before_lg2 + 1)
@@ -244,7 +245,7 @@ local selection_profiles = {}
 selector_ac.try_update_metadata = function(_, metadata) selection_profiles[#selection_profiles + 1] = metadata.profile end
 template.lifecycle_handlers.init(driver, selector_ac)
 local before_selection = #sent
-command(selector_ac, ids.acSelection, "setSelection", {selection = "irac_lg2_m2"})
+command(selector_ac, ids.acProtocolSelection, "setSelection", {selection = "irac_lg2_m2"})
 assert(selection_profiles[#selection_profiles] == "ac-protocol")
 assert(selector_ac.fields.ac_protocol_selection == "irac_lg2_m2")
 assert(#sent == before_selection)
@@ -255,15 +256,15 @@ local old_protocol_ac = child("old-protocol-ac", true)
 old_protocol_ac.preferences.acProtocol = "lg2_akb74955603"
 template.lifecycle_handlers.init(driver, old_protocol_ac)
 assert(old_protocol_ac.fields.ac_protocol_selection == "irac_lg2_m3")
-assert(old_protocol_ac.events[ids.acSelection .. ".selection"] == "irac_lg2_m3")
+assert(old_protocol_ac.events[ids.acProtocolSelection .. ".selection"] == "irac_lg2_m3")
 old_protocol_ac.fields.ac_protocol_selection = "lg_28"
 template.lifecycle_handlers.init(driver, old_protocol_ac)
 assert(old_protocol_ac.fields.ac_protocol_selection == "irac_lg_m1")
-assert(old_protocol_ac.events[ids.acSelection .. ".selection"] == "irac_lg_m1")
+assert(old_protocol_ac.events[ids.acProtocolSelection .. ".selection"] == "irac_lg_m1")
 
 -- Parent and child upgrades request their original profile with the new caps.
 local migrated = {}
-local legacy_parent = device("legacy-parent", "TS1201", { refresh = true })
+local legacy_parent = device("legacy-parent", "TS1201", { refresh = true, battery = true })
 legacy_parent.get_short_address = parent.get_short_address
 legacy_parent.try_update_metadata = function(_, value) migrated[#migrated + 1] = value.profile end
 template.lifecycle_handlers.init(driver, legacy_parent)

@@ -16,6 +16,9 @@ local capability = {
   thermostatMode = { ID = "thermostatMode" }
 }
 local driver_object = { run = function() end }
+package.preload["st.zigbee.defaults"] = function()
+  return { register_for_default_handlers = function() end }
+end
 package.preload["st.zigbee"] = function()
   return function(_, t) template = t; return driver_object end
 end
@@ -33,6 +36,7 @@ assert(template.lifecycle_handlers.infoChanged)
 local created, fields = {}, {}
 local parent = {
   id = "parent", device_network_id = "ieee",
+  supports_capability = function() return false end,
   preferences = { addRemoteRequest = "001|ac-protocol|Bedroom AC" },
   log = { info = function() end },
   get_child_by_parent_assigned_key = function() return nil end,
@@ -62,7 +66,7 @@ local child = {
 }
 template.lifecycle_handlers.init(driver_object, child)
 assert(#metadata_updates == 1 and metadata_updates[1].profile == "remote-generic")
-assert(child_fields.gui_profile_revision == 9)
+assert(child_fields.gui_profile_revision == 10)
 assert(child_fields.gui_profile_migration_requested == "remote-generic")
 assert(#child_events == 1 and child_events[1].value == "off")
 

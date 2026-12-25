@@ -21,7 +21,9 @@ controls correctly or that a physical device responds. See the
   a stateless push action for generic IR buttons; and switch state that records
   an assumed or last-commanded value.
 - AC exact-state learning and a generated catalog covering 66 common
-  IRremoteESP8266 identifiers and 91 protocol/model selector choices. The AC UI
+  IRremoteESP8266 identifiers and 91 protocol/model selector choices, plus 4
+  experimental choices from open upstream PRs and 10 experimental IRext
+  Samsung/Daewoo remotes. The AC UI
   uses one temperature control, mode, fan, and supported swing controls. Old
   stored AC selections have migration logic.
 - Custom capability definitions and presentations, including Korean and English

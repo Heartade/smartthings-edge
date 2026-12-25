@@ -1,0 +1,54 @@
+{
+  "note": "Experimental AC encoders captured from open IRremoteESP8266 pull requests, each merged alone onto the pinned revision. Selection criteria are in docs/ac-catalog.md. Unmerged upstream code can change or be rejected; these choices are labeled experimental in the selector.",
+  "base": "1e2f0f3ef0a93cbf2a8ddb2e95130f8f4c584b3f",
+  "sources": [
+    {
+      "pr": 2300,
+      "title": "Add support for Daikin 200-bit AC protocol",
+      "author": "Saitejjampula",
+      "head": "bfe4a1a474369e68cffcf6f0fbcac9e118302758",
+      "capture": {
+        "DAIKIN200": [
+          0
+        ]
+      },
+      "tree_sha256": "b53f3022d5426eb1f425da1da31df141ccd22c5a2ff60a597fd7d4a7193bb2a7"
+    },
+    {
+      "pr": 2297,
+      "title": "ISLANDAIRE_AC: Add support for Islandaire PTAC A/C",
+      "author": "ipopov",
+      "head": "20a92ac31335acaaa095565b06f64fcbea68a593",
+      "capture": {
+        "ISLANDAIRE_AC": [
+          0
+        ]
+      },
+      "tree_sha256": "6f7c24c01c00feb71db65ef4cfba45767b4cb7707e6f140f8197435ce3a7507d"
+    },
+    {
+      "pr": 2301,
+      "title": "Add support for Bluestar (non-Heavy range) AC",
+      "author": "Yureien",
+      "head": "d50a414f8f61341926b87597019fe0655b5ede80",
+      "capture": {
+        "BLUESTAR": [
+          0
+        ]
+      },
+      "tree_sha256": "4c15545bf51ddccf189384e663eb9ccaa42ddbb81c601ab9716b9addb63da90e"
+    },
+    {
+      "pr": 2298,
+      "title": "GREE: Add basic 128-bit YAPOFB14 support",
+      "author": "shirok1",
+      "head": "f089c7cd9ff854b5ba5eda72987c56d34501fd1d",
+      "capture": {
+        "GREE": [
+          4
+        ]
+      },
+      "tree_sha256": "db07fb907b844d1990f21292e68b6aad4fb6d3bb067dec6f82f560a3efa9272b"
+    }
+  ]
+}

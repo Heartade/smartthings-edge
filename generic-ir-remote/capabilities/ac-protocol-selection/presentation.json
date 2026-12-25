@@ -42,6 +42,11 @@
               "type": "active"
             },
             {
+              "key": "irac_bluestar_m0",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_bluestar_m0.label}}",
+              "type": "active"
+            },
+            {
               "key": "irac_bosch144_m0",
               "value": "{{i18n.attributes.selection.i18n.value.irac_bosch144_m0.label}}",
               "type": "active"
@@ -89,6 +94,11 @@
             {
               "key": "irac_daikin2_m0",
               "value": "{{i18n.attributes.selection.i18n.value.irac_daikin2_m0.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_daikin200_m0",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_daikin200_m0.label}}",
               "type": "active"
             },
             {
@@ -177,6 +187,11 @@
               "type": "active"
             },
             {
+              "key": "irac_gree_m4",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_gree_m4.label}}",
+              "type": "active"
+            },
+            {
               "key": "irac_haier_ac_m0",
               "value": "{{i18n.attributes.selection.i18n.value.irac_haier_ac_m0.label}}",
               "type": "active"
@@ -234,6 +249,61 @@
             {
               "key": "irac_hitachi_ac424_m0",
               "value": "{{i18n.attributes.selection.i18n.value.irac_hitachi_ac424_m0.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_daewoo_m2807",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_daewoo_m2807.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_daewoo_m3022",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_daewoo_m3022.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_daewoo_m3327",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_daewoo_m3327.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_daewoo_m11272",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_daewoo_m11272.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_samsung_m2807",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_samsung_m2807.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_samsung_m3237",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_samsung_m3237.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_samsung_m7202",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_samsung_m7202.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_samsung_m10007",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_samsung_m10007.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_samsung_m11842",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_samsung_m11842.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_samsung_m25096",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_samsung_m25096.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_islandaire_ac_m0",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_islandaire_ac_m0.label}}",
               "type": "active"
             },
             {
@@ -508,6 +578,11 @@
               "type": "active"
             },
             {
+              "key": "irac_bluestar_m0",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_bluestar_m0.label}}",
+              "type": "active"
+            },
+            {
               "key": "irac_bosch144_m0",
               "value": "{{i18n.attributes.selection.i18n.value.irac_bosch144_m0.label}}",
               "type": "active"
@@ -555,6 +630,11 @@
             {
               "key": "irac_daikin2_m0",
               "value": "{{i18n.attributes.selection.i18n.value.irac_daikin2_m0.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_daikin200_m0",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_daikin200_m0.label}}",
               "type": "active"
             },
             {
@@ -643,6 +723,11 @@
               "type": "active"
             },
             {
+              "key": "irac_gree_m4",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_gree_m4.label}}",
+              "type": "active"
+            },
+            {
               "key": "irac_haier_ac_m0",
               "value": "{{i18n.attributes.selection.i18n.value.irac_haier_ac_m0.label}}",
               "type": "active"
@@ -700,6 +785,61 @@
             {
               "key": "irac_hitachi_ac424_m0",
               "value": "{{i18n.attributes.selection.i18n.value.irac_hitachi_ac424_m0.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_daewoo_m2807",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_daewoo_m2807.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_daewoo_m3022",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_daewoo_m3022.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_daewoo_m3327",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_daewoo_m3327.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_daewoo_m11272",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_daewoo_m11272.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_samsung_m2807",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_samsung_m2807.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_samsung_m3237",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_samsung_m3237.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_samsung_m7202",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_samsung_m7202.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_samsung_m10007",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_samsung_m10007.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_samsung_m11842",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_samsung_m11842.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_irext_samsung_m25096",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_irext_samsung_m25096.label}}",
+              "type": "active"
+            },
+            {
+              "key": "irac_islandaire_ac_m0",
+              "value": "{{i18n.attributes.selection.i18n.value.irac_islandaire_ac_m0.label}}",
               "type": "active"
             },
             {

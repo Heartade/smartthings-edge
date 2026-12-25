@@ -50,7 +50,8 @@ manifest=json.loads(Path('tools/ac_catalog/manifest.json').read_text(encoding='u
 rows=pulses=0
 for entry in manifest['protocols']:
     for model in entry['models']:
-        path=args.work/(entry['protocol']+'_'+str(model['value'])+'.bin')
+        # Experimental PR captures live in work/pr<N>/ (generate_pr.py).
+        path=args.work/model.get('capture','')/(entry['protocol']+'_'+str(model['value'])+'.bin')
         assert hashlib.sha256(path.read_bytes()).hexdigest()==model['sha256'], 'Capture checksum mismatch: '+str(path)
         r,p=verify(str(path),'irac-'+entry['protocol'].lower().replace('_','-'),lua.table_from(model))
         assert r==model['rows']

@@ -20,7 +20,8 @@ try {
   Remove-Item -LiteralPath (Join-Path $TempDir 'config.dev.yaml') -Force
 
   $CliArgs = @()
-  if ($Install) { $CliArgs += '--install' }
+  # The CLI rejects --install together with --hub; --hub already implies install.
+  if ($Install -and -not $Hub) { $CliArgs += '--install' }
   if ($Channel) { $CliArgs += @('--channel', $Channel) }
   if ($Hub) { $CliArgs += @('--hub', $Hub) }
   if ($BuildOnly) { $CliArgs += @('--build-only', $BuildOnly) }

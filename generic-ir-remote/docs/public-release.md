@@ -3,8 +3,8 @@
 This project is an experimental SmartThings Edge driver. A public source release
 can be useful before every device has been verified, but describe it as
 experimental until the release checks below have evidence for the exact source
-revision being published. The 66 AC protocol identifiers and 91 selector choices
-describe generated encoder coverage; they do not mean 91 appliance models have
+revision being published. The 66 AC protocol identifiers, 91 pinned and 14 experimental selector choices
+describe generated encoder coverage; they do not mean 105 appliance models have
 been verified in a room.
 
 ## What the current checkout supports

@@ -19,7 +19,7 @@ function Set-CapabilityTranslation {
     for ($attempt = 0; $attempt -le $delays.Count; $attempt++) {
         $script:RegistrationStep = "upserting $Locale translation for $CapabilityId"
         Write-Host "$script:RegistrationStep (attempt $($attempt + 1))"
-        $result = @(smartthings capabilities:translations:upsert $CapabilityId --capability-version 1 -i $Path 2>&1)
+        $result = @(smartthings capabilities:translations:upsert $CapabilityId 1 -i $Path 2>&1)
         $exitCode = $LASTEXITCODE
         if ($exitCode -eq 0) {
             $result | ForEach-Object { Write-Output $_ }
@@ -46,6 +46,8 @@ $schemaLines = @(
 )
 foreach ($role in @(@{ Name = 'creation'; Folder = 'remote-creation' }, @{ Name = 'learning'; Folder = 'ir-learning' }, @{ Name = 'setup'; Folder = 'ac-learning-setup' }, @{ Name = 'acSelection'; Folder = 'ac-protocol-selection' }, @{ Name = 'logger'; Folder = 'ir-signal-logger' })) {
     $definition = [System.IO.File]::ReadAllText((Join-Path (Get-Location) "capabilities/$($role.Folder)/capability.json"))
+    # Keep the bundled copy stable when JSON files are checked out with CRLF.
+    $definition = ($definition -replace "`r`n", "`n").TrimEnd("`n")
     if ($definition.Contains(']=]')) { throw 'Unsupported Lua string delimiter in capability JSON.' }
     $schemaLines += "  $($role.Name) = [=[$definition]=],"
 }
@@ -77,7 +79,7 @@ foreach ($entry in $tvEntries) {
     } else {
         $script:RegistrationStep = "updating capability $capId"
         Write-Host $script:RegistrationStep
-        smartthings capabilities:update $capId --capability-version 1 -i "capabilities/$($entry.definition)"
+        smartthings capabilities:update $capId 1 -i "capabilities/$($entry.definition)"
         Assert-CliSuccess
     }
     # Persist each returned ID before continuing, so retries reuse completed creations.
@@ -93,11 +95,15 @@ foreach ($entry in $tvEntries) {
 }
 $script:RegistrationStep = "updating learning capability"
 Write-Host $script:RegistrationStep
-smartthings capabilities:update againmusic09479.irSignalLearning --capability-version 1 -i capabilities/ir-learning/capability.json
+smartthings capabilities:update againmusic09479.irSignalLearning 1 -i capabilities/ir-learning/capability.json
 Assert-CliSuccess
 $script:RegistrationStep = "updating remote creation capability"
 Write-Host $script:RegistrationStep
-smartthings capabilities:update againmusic09479.irRemoteCreation --capability-version 1 -i capabilities/remote-creation/capability.json
+smartthings capabilities:update againmusic09479.irRemoteCreation 1 -i capabilities/remote-creation/capability.json
+Assert-CliSuccess
+$script:RegistrationStep = "updating AC learning setup capability"
+Write-Host $script:RegistrationStep
+smartthings capabilities:update againmusic09479.acLearningSetup 1 -i capabilities/ac-learning-setup/capability.json
 Assert-CliSuccess
 }
 $acSelector = $manifest.capabilities | Where-Object key -eq 'acProtocolSelection'
@@ -119,11 +125,12 @@ if ($acSelector.registrationPending) {
 } else {
     $script:RegistrationStep = "updating AC protocol/model selector $($acSelector.registeredId)"
     Write-Host $script:RegistrationStep
-    smartthings capabilities:update $acSelector.registeredId --capability-version 1 -i "capabilities/$($acSelector.definition)"
+    smartthings capabilities:update $acSelector.registeredId 1 -i "capabilities/$($acSelector.definition)"
     Assert-CliSuccess
 }
 $learning = $manifest.capabilities | Where-Object key -eq 'irLearning'
 $creation = $manifest.capabilities | Where-Object key -eq 'remoteCreation'
+$setup = $manifest.capabilities | Where-Object key -eq 'acLearningSetup'
 $logger = $manifest.capabilities | Where-Object key -eq 'irSignalLogger'
 if (-not $AcSelectorOnly -and $logger.registrationPending) {
     $script:RegistrationStep = 'creating IR signal logger capability'
@@ -143,10 +150,10 @@ if (-not $AcSelectorOnly -and $logger.registrationPending) {
 } elseif (-not $AcSelectorOnly) {
     $script:RegistrationStep = "updating IR signal logger capability $($logger.registeredId)"
     Write-Host $script:RegistrationStep
-    smartthings capabilities:update $logger.registeredId --capability-version 1 -i "capabilities/$($logger.definition)"
+    smartthings capabilities:update $logger.registeredId 1 -i "capabilities/$($logger.definition)"
     Assert-CliSuccess
 }
-$presentationEntries = if ($AcSelectorOnly) { @($acSelector) } else { @($tvEntries) + @($learning) + @($creation) + @($acSelector) + @($logger) }
+$presentationEntries = if ($AcSelectorOnly) { @($acSelector) } else { @($tvEntries) + @($learning) + @($creation) + @($setup) + @($acSelector) + @($logger) }
 foreach ($entry in $presentationEntries) {
     $presentation = Get-Content "capabilities/$($entry.presentation)" -Raw -Encoding utf8 | ConvertFrom-Json
     $presentation | Add-Member -NotePropertyName id -NotePropertyValue $entry.registeredId -Force
@@ -157,14 +164,14 @@ foreach ($entry in $presentationEntries) {
         Write-Host $script:RegistrationStep
         # POST conflicts if this capability/version already has a presentation.
         # Capture only this call's error and retry PUT only for the known conflict.
-        $createOutput = @(smartthings capabilities:presentation:create $entry.registeredId --capability-version 1 -i $payload 2>&1)
+        $createOutput = @(smartthings capabilities:presentation:create $entry.registeredId 1 -i $payload 2>&1)
         $createExit = $LASTEXITCODE
         if ($createExit -ne 0) {
             $detail = $createOutput -join "`n"
-            if ($detail -match 'Capability with same version already exists') {
+            if ($detail -match 'same\s+version\s+already\s+exists') {
                 $script:RegistrationStep = "updating presentation for $($entry.registeredId)"
                 Write-Host $script:RegistrationStep
-                smartthings capabilities:presentation:update $entry.registeredId --capability-version 1 -i $payload
+                smartthings capabilities:presentation:update $entry.registeredId 1 -i $payload
                 Assert-CliSuccess
             } else {
                 throw "SmartThings failed during $script:RegistrationStep (exit $createExit):`n$detail"
