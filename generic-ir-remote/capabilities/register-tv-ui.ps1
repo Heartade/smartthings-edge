@@ -46,6 +46,8 @@ $schemaLines = @(
 )
 foreach ($role in @(@{ Name = 'creation'; Folder = 'remote-creation' }, @{ Name = 'learning'; Folder = 'ir-learning' }, @{ Name = 'setup'; Folder = 'ac-learning-setup' }, @{ Name = 'acSelection'; Folder = 'ac-protocol-selection' }, @{ Name = 'logger'; Folder = 'ir-signal-logger' })) {
     $definition = [System.IO.File]::ReadAllText((Join-Path (Get-Location) "capabilities/$($role.Folder)/capability.json"))
+    # Keep the bundled copy stable when JSON files are checked out with CRLF.
+    $definition = ($definition -replace "`r`n", "`n").TrimEnd("`n")
     if ($definition.Contains(']=]')) { throw 'Unsupported Lua string delimiter in capability JSON.' }
     $schemaLines += "  $($role.Name) = [=[$definition]=],"
 }
