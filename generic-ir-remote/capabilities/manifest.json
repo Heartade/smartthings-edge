@@ -109,7 +109,7 @@
       "key": "irSignalLogger",
       "registeredId": "againmusic09479.irSignalLogger",
       "registeredVersion": 1,
-      "registrationPending": true,
+      "registrationPending": false,
       "definition": "ir-signal-logger/capability.json",
       "presentation": "ir-signal-logger/presentation.json",
       "translations": {

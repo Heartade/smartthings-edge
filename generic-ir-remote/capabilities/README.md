@@ -144,25 +144,22 @@ $payload = Join-Path $env:TEMP "ir-presentation-$([guid]::NewGuid()).json"
 $json = $presentation | ConvertTo-Json -Depth 100
 [System.IO.File]::WriteAllText($payload, $json, [System.Text.UTF8Encoding]::new($false))
 
-smartthings capabilities:presentation:create $capId `
-    --capability-version $capVersion -i $payload
-smartthings capabilities:translations:upsert $capId `
-    --capability-version $capVersion -i "$folder/en.json"
-smartthings capabilities:translations:upsert $capId `
-    --capability-version $capVersion -i "$folder/ko.json"
+smartthings capabilities:presentation:create $capId $capVersion -i $payload
+smartthings capabilities:translations:upsert $capId $capVersion -i "$folder/en.json"
+smartthings capabilities:translations:upsert $capId $capVersion -i "$folder/ko.json"
 
 Write-Output "$folder = $capId (version $capVersion)"
 ```
 
-Repeat for all four used definitions: `remote-creation`, `ir-learning`,
-`ac-learning-setup`, and `ac-protocol-selection`. Record each returned ID and
+Repeat for all five used definitions: `remote-creation`, `ir-learning`,
+`ac-learning-setup`, `ac-protocol-selection`, and `ir-signal-logger`. Record each returned ID and
 replace every matching reference in the manifest, profiles, Lua handlers, and
 the fork's adapted registration workflow. Create each definition once; later
 changes update that existing capability and presentation instead of creating
 duplicates. The checked-in script also has owner-specific update calls for the
-creation and learning IDs, so a fork must change those before running it. The
-installed CLI uses `--capability-version`, not an extra positional version
-argument.
+creation and learning IDs, so a fork must change those before running it. SmartThings
+CLI 1.10 takes the capability version as a positional argument after the ID
+(`capabilities:update [ID] [VERSION]`); it has no `--capability-version` flag.
 
 The templates reference translation labels with `{{i18n...}}` paths. Both locale
 files must be registered. All setup/learning commands are omitted from the
