@@ -24,6 +24,9 @@
           "irac_argo_m2": {
             "label": "ARGO 2: SAC_WREM3"
           },
+          "irac_bluestar_m0": {
+            "label": "BLUESTAR [실험 @Yureien]"
+          },
           "irac_bosch144_m0": {
             "label": "BOSCH144"
           },
@@ -53,6 +56,9 @@
           },
           "irac_daikin2_m0": {
             "label": "DAIKIN2"
+          },
+          "irac_daikin200_m0": {
+            "label": "DAIKIN200 [실험 @Saitejjampula]"
           },
           "irac_daikin216_m0": {
             "label": "DAIKIN216"
@@ -105,6 +111,9 @@
           "irac_gree_m3": {
             "label": "GREE 3: YX1FSF"
           },
+          "irac_gree_m4": {
+            "label": "GREE 4: YAPOFB14 [실험 @shirok1]"
+          },
           "irac_haier_ac_m0": {
             "label": "HAIER AC"
           },
@@ -140,6 +149,39 @@
           },
           "irac_hitachi_ac424_m0": {
             "label": "HITACHI AC424"
+          },
+          "irac_irext_daewoo_m2807": {
+            "label": "대우 #2807 [실험 IRext]"
+          },
+          "irac_irext_daewoo_m3022": {
+            "label": "대우 #3022 [실험 IRext]"
+          },
+          "irac_irext_daewoo_m3327": {
+            "label": "대우 #3327 [실험 IRext]"
+          },
+          "irac_irext_daewoo_m11272": {
+            "label": "대우 #11272 [실험 IRext]"
+          },
+          "irac_irext_samsung_m2807": {
+            "label": "삼성 #2807 [실험 IRext]"
+          },
+          "irac_irext_samsung_m3237": {
+            "label": "삼성 #3237 [실험 IRext]"
+          },
+          "irac_irext_samsung_m7202": {
+            "label": "삼성 #7202 [실험 IRext]"
+          },
+          "irac_irext_samsung_m10007": {
+            "label": "삼성 #10007 [실험 IRext]"
+          },
+          "irac_irext_samsung_m11842": {
+            "label": "삼성 #11842 [실험 IRext]"
+          },
+          "irac_irext_samsung_m25096": {
+            "label": "삼성 #25096 [실험 IRext]"
+          },
+          "irac_islandaire_ac_m0": {
+            "label": "ISLANDAIRE AC [실험 @ipopov]"
           },
           "irac_kelon_m0": {
             "label": "KELON"

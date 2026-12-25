@@ -17,7 +17,36 @@ CAPABILITY_PROFILES = [
     "ac-protocol-learning",
 ]
 
+def write_text(path: Path, text: str) -> None:
+    """Write UTF-8, keeping the line endings the file already uses (LF if new)."""
+    newline = "\r\n" if path.exists() and b"\r\n" in path.read_bytes() else "\n"
+    path.write_text(text, encoding="utf-8", newline=newline)
+
+
+def experimental_suffix(model: dict) -> tuple[str, str]:
+    """Open-PR encoders name their upstream author and stay visibly experimental."""
+    source = model.get("source")
+    if not source:
+        return "", ""
+    if source.get("type") == "irext":
+        return " [exp. IRext]", " [실험 IRext]"
+    return f" [exp. @{source['author']}]", f" [실험 @{source['author']}]"
+
+
 def model_label(protocol: str, model: dict) -> tuple[str, str]:
+    en, ko = base_model_label(protocol, model)
+    en_suffix, ko_suffix = experimental_suffix(model)
+    en, ko = en + en_suffix, ko + ko_suffix
+    if len(en) > 36 or len(ko) > 36:
+        raise ValueError(f"AC selector label exceeds 36 characters: {en}")
+    return en, ko
+
+
+def base_model_label(protocol: str, model: dict) -> tuple[str, str]:
+    source = model.get("source") or {}
+    if source.get("type") == "irext":
+        # IRext numbers identify remote files, not upstream model enums.
+        return f"{source['brand']} #{source['remote']}", f"{source['brand_ko']} #{source['remote']}"
     family = protocol.replace("_", " ")
     if model["name"] == "default":
         return family, family
@@ -109,7 +138,7 @@ def write_capability_files(items: list[dict]) -> None:
             }
         },
     }
-    (folder / "capability.json").write_text(json.dumps(definition, indent=2) + "\n", encoding="utf-8")
+    write_text((folder / "capability.json"), json.dumps(definition, indent=2) + "\n")
 
     alternatives = [
         {
@@ -132,7 +161,7 @@ def write_capability_files(items: list[dict]) -> None:
         "automation": {"conditions": [], "actions": []},
         "version": 1,
     }
-    (folder / "presentation.json").write_text(json.dumps(presentation, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_text((folder / "presentation.json"), json.dumps(presentation, indent=2, ensure_ascii=False) + "\n")
 
     for locale in ("en", "ko"):
         label = "AC protocol / model" if locale == "en" else "에어컨 프로토콜 / 모델"
@@ -149,7 +178,7 @@ def write_capability_files(items: list[dict]) -> None:
             },
             "commands": {"setSelection": {"label": command_label}},
         }
-        (folder / f"{locale}.json").write_text(json.dumps(translation, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        write_text((folder / f"{locale}.json"), json.dumps(translation, indent=2, ensure_ascii=False) + "\n")
 
 
 def write_lua_index(items: list[dict]) -> None:
@@ -161,7 +190,7 @@ def write_lua_index(items: list[dict]) -> None:
             ", learned=" + ("true" if item["learned"] else "false") + "},"
         )
     lines.append("}")
-    (ROOT / "src" / "ac" / "selection_index.lua").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write_text((ROOT / "src" / "ac" / "selection_index.lua"), "\n".join(lines) + "\n")
 
 
 def update_profiles() -> None:
@@ -255,7 +284,7 @@ def update_profiles() -> None:
             inserted = True
         if not inserted:
             raise ValueError(f"Could not add AC selector to {path}")
-        path.write_text("\n".join(output) + "\n", encoding="utf-8", newline="\n")
+        write_text(path, "\n".join(output) + "\n")
 
 
 def update_capability_manifest() -> None:
@@ -279,7 +308,7 @@ def update_capability_manifest() -> None:
         entry["presentation"] = f"{CAPABILITY_FOLDER}/presentation.json"
         entry["translations"] = {"en": f"{CAPABILITY_FOLDER}/en.json", "ko": f"{CAPABILITY_FOLDER}/ko.json"}
         entry["profiles"] = CAPABILITY_PROFILES
-    path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_text(path, json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
 
 
 def generate(manifest_path: Path | None = None) -> list[dict]:

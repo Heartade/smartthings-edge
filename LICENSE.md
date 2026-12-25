@@ -14,7 +14,7 @@ upstream copyrights retained:
 
 - `generic-ir-remote/src/ac/protocol_catalog.lua`,
   `generic-ir-remote/src/ac/catalog_index.lua`, and
-  `generic-ir-remote/src/ac/catalog_data/*.lua` — generated AC catalog and Lua
+  `generic-ir-remote/src/ac/catalog_data/*.lua` (except `irext_*.lua`) — generated AC catalog and Lua
   runtime.
 - `generic-ir-remote/tools/ac_catalog/capture.cpp` and
   `generic-ir-remote/tools/ac_catalog/manifest.json` — capture adapter and
@@ -24,6 +24,11 @@ The complete LGPL text is in the
 [license file](generic-ir-remote/licenses/IRremoteESP8266-LGPL-2.1.txt).
 Apache-2.0 does not replace the LGPL terms for those portions. Their corresponding
 editable source and generation tooling are included under `generic-ir-remote/`.
+
+`generic-ir-remote/src/ac/catalog_data/irext_*.lua` are decision graphs
+captured from IRext remote files and its decoder (MIT, notice in
+`generic-ir-remote/licenses/IRext-MIT.txt`); they are provided under Apache-2.0
+with the IRext MIT notice retained.
 
 Third-party license/notice files retain their original terms. See the
 [third-party notices](generic-ir-remote/THIRD_PARTY_NOTICES.md) for upstream

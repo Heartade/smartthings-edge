@@ -123,6 +123,37 @@
       ]
     },
     {
+      "protocol": "BLUESTAR",
+      "models": [
+        {
+          "value": 0,
+          "name": "default",
+          "module": "bluestar_0",
+          "min": 16,
+          "max": 30,
+          "modes": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "vertical": true,
+          "horizontal": true,
+          "rows": 3680,
+          "nodes": 50,
+          "bytes": 2836,
+          "sha256": "385362a4fcfe0818ca2108f66ff367ffb01d99e8c27c9791c4b0afe1302654db",
+          "source": {
+            "pr": 2301,
+            "author": "Yureien",
+            "head": "d50a414f8f61341926b87597019fe0655b5ede80",
+            "title": "Add support for Bluestar (non-Heavy range) AC"
+          },
+          "capture": "pr2301"
+        }
+      ]
+    },
+    {
       "protocol": "BOSCH144",
       "models": [
         {
@@ -365,6 +396,38 @@
           "nodes": 83,
           "bytes": 5954,
           "sha256": "d1712df516fd2833bf2036631314a57b2d846c7522a2302d9f9378090ad18e63"
+        }
+      ]
+    },
+    {
+      "protocol": "DAIKIN200",
+      "models": [
+        {
+          "value": 0,
+          "name": "default",
+          "module": "daikin200_0",
+          "min": 10,
+          "max": 32,
+          "modes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "vertical": true,
+          "horizontal": false,
+          "rows": 3680,
+          "nodes": 80,
+          "bytes": 4320,
+          "sha256": "57d673a0651105f6071be63891e9578f5c5b2f56be3752fa3ff4eac2570aafe1",
+          "source": {
+            "pr": 2300,
+            "author": "Saitejjampula",
+            "head": "bfe4a1a474369e68cffcf6f0fbcac9e118302758",
+            "title": "Add support for Daikin 200-bit AC protocol"
+          },
+          "capture": "pr2300"
         }
       ]
     },
@@ -749,6 +812,33 @@
           "nodes": 45,
           "bytes": 2599,
           "sha256": "14dcb4d507ffae20e1edaeecb2337eafd6d85d67dcf00ed06e89667036242747"
+        },
+        {
+          "value": 4,
+          "name": "YAPOFB14",
+          "module": "gree_4",
+          "min": 16,
+          "max": 30,
+          "modes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "vertical": true,
+          "horizontal": true,
+          "rows": 3680,
+          "nodes": 84,
+          "bytes": 4660,
+          "sha256": "5a1048b5ccc278943e90009077aaa1cb69b029799e06522cfe4de8c71babd439",
+          "source": {
+            "pr": 2298,
+            "author": "shirok1",
+            "head": "f089c7cd9ff854b5ba5eda72987c56d34501fd1d",
+            "title": "GREE: Add basic 128-bit YAPOFB14 support"
+          },
+          "capture": "pr2298"
         }
       ]
     },
@@ -981,12 +1071,12 @@
             2,
             3
           ],
-          "vertical": true,
-          "horizontal": true,
+          "vertical": false,
+          "horizontal": false,
           "rows": 3680,
-          "nodes": 230,
-          "bytes": 6571,
-          "sha256": "c126194993f815768b2331a610aad877bb5b8a13e7996590fac5fb842aa8498c"
+          "nodes": 34,
+          "bytes": 3794,
+          "sha256": "f12a980cc9123e5ee4a08e33482b5de5ffa3d6f93d5e4bebf3bdde97732bee44"
         }
       ]
     },
@@ -1035,6 +1125,401 @@
           "nodes": 44,
           "bytes": 5075,
           "sha256": "efe39ba142d46d106f419196a0f4d0adcb9c7de724a7259350276c1f27c42908"
+        }
+      ]
+    },
+    {
+      "protocol": "IREXT_DAEWOO",
+      "models": [
+        {
+          "min": 16,
+          "max": 30,
+          "modes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "fans": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "vertical": false,
+          "horizontal": false,
+          "value": 2807,
+          "name": "IRext 2807",
+          "module": "irext_2807",
+          "rows": 7360,
+          "nodes": 48,
+          "bytes": 2736,
+          "sha256": "4c49f4c8c1ae93745dc5bd88e1a025adac2f653b0cc95bd21f04a4a18fd190d7",
+          "capture": "irext",
+          "source": {
+            "type": "irext",
+            "remote": 2807,
+            "brand": "Daewoo",
+            "brand_ko": "\ub300\uc6b0",
+            "core": "471f9688a6639dab16b74c7be26e02a3dbd359b2",
+            "binaries": "irext-binaries_20260929",
+            "binary_sha256": "e021d58f2f73c5f3809b1b2ddafab3919e95f420a910ecbd0dade1364b22662b"
+          }
+        },
+        {
+          "min": 16,
+          "max": 30,
+          "modes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "fans": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "vertical": false,
+          "horizontal": false,
+          "value": 3022,
+          "name": "IRext 3022",
+          "module": "irext_3022",
+          "rows": 7360,
+          "nodes": 54,
+          "bytes": 2873,
+          "sha256": "7f35dcd9df2c631a4a0284b4bd7bf28a907c0627c1a3113542075b4f7506b6a7",
+          "capture": "irext",
+          "source": {
+            "type": "irext",
+            "remote": 3022,
+            "brand": "Daewoo",
+            "brand_ko": "\ub300\uc6b0",
+            "core": "471f9688a6639dab16b74c7be26e02a3dbd359b2",
+            "binaries": "irext-binaries_20260929",
+            "binary_sha256": "43cd8a8b3ce7e8d5bcee605be5f935f40527a5a698ad3a98dac996c1f4227a25"
+          }
+        },
+        {
+          "min": 16,
+          "max": 30,
+          "modes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "fans": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "vertical": false,
+          "horizontal": false,
+          "value": 3327,
+          "name": "IRext 3327",
+          "module": "irext_3327",
+          "rows": 7360,
+          "nodes": 21,
+          "bytes": 1376,
+          "sha256": "d0ca18067a4f753aeb730bd036dccc8496b7c11b960cfb0863d20a67fcd13d5f",
+          "capture": "irext",
+          "source": {
+            "type": "irext",
+            "remote": 3327,
+            "brand": "Daewoo",
+            "brand_ko": "\ub300\uc6b0",
+            "core": "471f9688a6639dab16b74c7be26e02a3dbd359b2",
+            "binaries": "irext-binaries_20260929",
+            "binary_sha256": "6c989cf30465e78d60622982ae643527cd5c8a4e31a58bfafb3cdff972297018"
+          }
+        },
+        {
+          "min": 16,
+          "max": 30,
+          "modes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "fans": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "vertical": false,
+          "horizontal": false,
+          "value": 11272,
+          "name": "IRext 11272",
+          "module": "irext_11272",
+          "rows": 7360,
+          "nodes": 41,
+          "bytes": 2393,
+          "sha256": "87aa938d1f69ce4d10b41067b1c877c7a0d998e9714261452381257c53eceac9",
+          "capture": "irext",
+          "source": {
+            "type": "irext",
+            "remote": 11272,
+            "brand": "Daewoo",
+            "brand_ko": "\ub300\uc6b0",
+            "core": "471f9688a6639dab16b74c7be26e02a3dbd359b2",
+            "binaries": "irext-binaries_20260929",
+            "binary_sha256": "b652eaa6fc18934a12da69cd104034661ffe90e94c758e4a4afe343b56e91ef0"
+          }
+        }
+      ]
+    },
+    {
+      "protocol": "IREXT_SAMSUNG",
+      "models": [
+        {
+          "min": 16,
+          "max": 30,
+          "modes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "fans": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "vertical": false,
+          "horizontal": false,
+          "value": 2807,
+          "name": "IRext 2807",
+          "module": "irext_2807",
+          "rows": 7360,
+          "nodes": 48,
+          "bytes": 2736,
+          "sha256": "4c49f4c8c1ae93745dc5bd88e1a025adac2f653b0cc95bd21f04a4a18fd190d7",
+          "capture": "irext",
+          "source": {
+            "type": "irext",
+            "remote": 2807,
+            "brand": "Samsung",
+            "brand_ko": "\uc0bc\uc131",
+            "core": "471f9688a6639dab16b74c7be26e02a3dbd359b2",
+            "binaries": "irext-binaries_20260929",
+            "binary_sha256": "e021d58f2f73c5f3809b1b2ddafab3919e95f420a910ecbd0dade1364b22662b"
+          }
+        },
+        {
+          "min": 16,
+          "max": 30,
+          "modes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "fans": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "vertical": false,
+          "horizontal": false,
+          "value": 3237,
+          "name": "IRext 3237",
+          "module": "irext_3237",
+          "rows": 7360,
+          "nodes": 47,
+          "bytes": 2530,
+          "sha256": "c51fd798a4f307038ee4c2803a8ec599703dbe9de38e9af3f0c1702adbad3149",
+          "capture": "irext",
+          "source": {
+            "type": "irext",
+            "remote": 3237,
+            "brand": "Samsung",
+            "brand_ko": "\uc0bc\uc131",
+            "core": "471f9688a6639dab16b74c7be26e02a3dbd359b2",
+            "binaries": "irext-binaries_20260929",
+            "binary_sha256": "c9bbd5b5ae4519dce72a203f6321f6a9e434382cb463c7939e771afc8fef4f87"
+          }
+        },
+        {
+          "min": 16,
+          "max": 30,
+          "modes": [
+            1,
+            2,
+            3
+          ],
+          "fans": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "vertical": false,
+          "horizontal": false,
+          "value": 7202,
+          "name": "IRext 7202",
+          "module": "irext_7202",
+          "rows": 7360,
+          "nodes": 40,
+          "bytes": 1398,
+          "sha256": "87f7060e3385a8b683edfb185b3fab92bdfc53acbf925f3dbab4d55e24e30205",
+          "capture": "irext",
+          "source": {
+            "type": "irext",
+            "remote": 7202,
+            "brand": "Samsung",
+            "brand_ko": "\uc0bc\uc131",
+            "core": "471f9688a6639dab16b74c7be26e02a3dbd359b2",
+            "binaries": "irext-binaries_20260929",
+            "binary_sha256": "c88a52cbe0eeeabc7113cd4ccf96019e12d58685f4a66e818f0f0fc72170b956"
+          }
+        },
+        {
+          "min": 16,
+          "max": 30,
+          "modes": [
+            1,
+            2
+          ],
+          "fans": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "vertical": false,
+          "horizontal": false,
+          "value": 10007,
+          "name": "IRext 10007",
+          "module": "irext_10007",
+          "rows": 7360,
+          "nodes": 45,
+          "bytes": 1895,
+          "sha256": "5967e05963830e2b89be9bdfda041e18083cfd12fbc9a07a76c9fd5358132cf2",
+          "capture": "irext",
+          "source": {
+            "type": "irext",
+            "remote": 10007,
+            "brand": "Samsung",
+            "brand_ko": "\uc0bc\uc131",
+            "core": "471f9688a6639dab16b74c7be26e02a3dbd359b2",
+            "binaries": "irext-binaries_20260929",
+            "binary_sha256": "ff8ceb1996f6dab49d9d1e64542f16ceeae480dc69c6f1e2bcc818a6ea4b7e03"
+          }
+        },
+        {
+          "min": 16,
+          "max": 30,
+          "modes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "fans": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "vertical": false,
+          "horizontal": false,
+          "value": 11842,
+          "name": "IRext 11842",
+          "module": "irext_11842",
+          "rows": 7360,
+          "nodes": 51,
+          "bytes": 2673,
+          "sha256": "05243a45ce30803e82ea119aa1aaa3b37cd43bb79868be0ef81def4d95446d95",
+          "capture": "irext",
+          "source": {
+            "type": "irext",
+            "remote": 11842,
+            "brand": "Samsung",
+            "brand_ko": "\uc0bc\uc131",
+            "core": "471f9688a6639dab16b74c7be26e02a3dbd359b2",
+            "binaries": "irext-binaries_20260929",
+            "binary_sha256": "61ea7de1e3d24bc157406a9faf26bd5d432c3c58d9972de8798971e208e0d2c1"
+          }
+        },
+        {
+          "min": 16,
+          "max": 30,
+          "modes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "fans": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "vertical": false,
+          "horizontal": false,
+          "value": 25096,
+          "name": "IRext 25096",
+          "module": "irext_25096",
+          "rows": 7360,
+          "nodes": 66,
+          "bytes": 2884,
+          "sha256": "c0c644b85c8771ebc1d145d2c56403b4ceaf801038a221f282da4d5313a8492d",
+          "capture": "irext",
+          "source": {
+            "type": "irext",
+            "remote": 25096,
+            "brand": "Samsung",
+            "brand_ko": "\uc0bc\uc131",
+            "core": "471f9688a6639dab16b74c7be26e02a3dbd359b2",
+            "binaries": "irext-binaries_20260929",
+            "binary_sha256": "54a6f2a3647316e22631422f414a98fbe389ae80cd69a9b6c2cbd580ba312494"
+          }
+        }
+      ]
+    },
+    {
+      "protocol": "ISLANDAIRE_AC",
+      "models": [
+        {
+          "value": 0,
+          "name": "default",
+          "module": "islandaire_ac_0",
+          "min": 16,
+          "max": 31,
+          "modes": [
+            1,
+            2,
+            4
+          ],
+          "vertical": false,
+          "horizontal": false,
+          "rows": 3680,
+          "nodes": 52,
+          "bytes": 3300,
+          "sha256": "345fd16f4b5fcbf186ad16bc5e21c836506dda0ad17cd783dbbcb5a704b862c2",
+          "source": {
+            "pr": 2297,
+            "author": "ipopov",
+            "head": "20a92ac31335acaaa095565b06f64fcbea68a593",
+            "title": "ISLANDAIRE_AC: Add support for Islandaire PTAC A/C"
+          },
+          "capture": "pr2297"
         }
       ]
     },

@@ -25,6 +25,17 @@ void catalog_pulse(bool mark, uint32_t duration, uint32_t carrier) {
 void u32(std::ostream &out, uint32_t n) {
   for (int i=0;i<4;i++) { out.put(static_cast<char>(n & 255)); n >>= 8; }
 }
+// Some upstream classes leave state bits uninitialized (for example
+// IRHitachiAc296::stateReset skips byte 25). Zero the stack region that the
+// next sendAc frame will occupy so such bits are deterministic (0) rather than
+// leftovers from an earlier call.
+#if defined(__GNUC__) || defined(__clang__)
+__attribute__((noinline))
+#endif
+void scrub_stack() {
+  volatile unsigned char pad[1 << 16];
+  for (unsigned i = 0; i < sizeof(pad); i++) pad[i] = 0;
+}
 void york(const stdAc::state_t &s) {
   // Upstream advertises YORK in isProtocolSupported but has no sendAc case.
   // Its public raw union documents absolute power/swing bits; the declared
@@ -59,6 +70,7 @@ int main(int argc,char**argv) {
       auto prev=desired; prev.power=pp; prev.swingv=pv?stdAc::swingv_t::kAuto:stdAc::swingv_t::kOff;
       prev.swingh=ph?stdAc::swingh_t::kAuto:stdAc::swingh_t::kOff;
       pulses.clear(); catalog_has_normalized=false;
+      scrub_stack();
       if (desired.protocol==decode_type_t::YORK) york(desired);
       else if (!ac.sendAc(desired,&prev)) throw std::runtime_error(std::string("sendAc failed for ")+protocols[index].name);
       uint32_t carrier=pulses.empty()?38000:pulses.front().carrier;

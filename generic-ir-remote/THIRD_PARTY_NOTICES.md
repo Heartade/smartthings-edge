@@ -23,7 +23,11 @@ Upstream: https://github.com/crankyoldgit/IRremoteESP8266
 Reference revision: `1e2f0f3ef0a93cbf2a8ddb2e95130f8f4c584b3f`.
 
 The 66 common protocol identifiers and model variants captured from this
-revision are listed in `tools/ac_catalog/manifest.json`. Upstream notices include:
+revision are listed in `tools/ac_catalog/manifest.json`. Four experimental
+variants are captured from open IRremoteESP8266 pull requests merged onto
+this revision; their PR numbers, authors and head commits are recorded in
+`tools/ac_catalog/pr_sources.json` and each generated file's header:
+#2300 (@Saitejjampula), #2297 (@ipopov), #2301 (@Yureien) and #2298 (@shirok1). Upstream notices include:
 
 - Copyright 2009 Ken Shirriff.
 - Copyright 2016–2022 David Conran.
@@ -55,6 +59,20 @@ The expanded, deduplicated upstream copyright notices are retained in
 [tools/ac_catalog/NOTICE.IRremoteESP8266.txt](tools/ac_catalog/NOTICE.IRremoteESP8266.txt).
 A second copy of the upstream LGPL text is retained alongside that tooling in
 [tools/ac_catalog/LICENSE.IRremoteESP8266.txt](tools/ac_catalog/LICENSE.IRremoteESP8266.txt).
+
+## IRext — experimental Samsung/Daewoo AC remote data
+
+- Project: [irext/core](https://github.com/irext/core) decoder at
+  `471f9688a6639dab16b74c7be26e02a3dbd359b2` and
+  [irext/database](https://github.com/irext/database) binaries
+  `irext-binaries_20260929`.
+- Copyright (c) 2017 IRext. License: MIT; complete notice retained in
+  [licenses/IRext-MIT.txt](licenses/IRext-MIT.txt).
+- Use here: `tools/ac_catalog/irext_capture.c` links the IRext decoder at
+  development time to capture full-state frames for the remotes listed in
+  `tools/ac_catalog/irext_sources.json`. The resulting graphs are
+  `src/ac/catalog_data/irext_*.lua`. No IRext code or binary file is bundled in
+  the driver; binary and decoder hashes are recorded in `irext_sources.json`.
 
 ## zigbee-herdsman-converters — Zosung protocol reference
 

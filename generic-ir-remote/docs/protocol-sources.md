@@ -8,7 +8,34 @@ Research date: 2026-09-23. The linked upstream catalogs change over time; this f
 | [arduino-heatpumpir](https://github.com/ToniA/arduino-heatpumpir) | Independently implemented C++ heat-pump protocols and model mappings | Cross-check supported models, frame construction, and timing for protocols not covered or not identical in IRremoteESP8266. |
 | [ESPHome IR climate](https://esphome.io/components/climate/climate_ir/) | C++ climate components for particular remote families | Additional state encoders and platform-specific behavior; do not confuse with ESPHome's non-IR climate integrations. |
 | [SmartIR climate codes](https://github.com/smartHomeHub/SmartIR/blob/master/docs/CLIMATE.md) | Model-specific pre-recorded command/state tables in JSON | Alternative data-backed *learned-state* profile, not a general-purpose protocol encoder. Inspect code format and license per dataset before importing. |
+| [IRremoteESP8266 open pull requests](https://github.com/crankyoldgit/IRremoteESP8266/pulls) | Unmerged AC protocols with `IRac` common-state support | Captured as **experimental** choices, each merged alone onto the pinned commit (`tools/ac_catalog/pr_sources.json`). |
+| [IRext](https://github.com/irext/core) (MIT) | C decoder that builds full-state AC frames from per-remote parameter files; about 1,500 AC remotes across 252 brands | Samsung/Daewoo remotes shipped as **experimental** choices (`tools/ac_catalog/irext_sources.json`); see [IRext remotes](ac-catalog.md#experimental-irext-remotes). |
 | [Zigbee2MQTT Zosung converter](https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/lib/zosung.ts) | TS1201 Zigbee transport, chunking, learning, raw timings format | Physical IR transport. It does not identify or generate manufacturer AC protocols. |
+
+## IRext prototype (2026-12-25)
+
+`tools/ac_catalog/irext_capture.c` builds IRext's decoder natively and writes
+the same capture rows as `capture.cpp`. The prototype sent power-off states with the Power
+key and power-on states with the Mode key, so each frame carries the full state.
+`generate_irext.py` now uses it for the shipped Samsung/Daewoo remotes. The
+prototype measured the 21 LG, Samsung and Daewoo AC entries in IRext; results for the
+21 LG, Samsung and Daewoo AC entries in IRext (`irext/core` `471f968`, binaries
+20260929):
+
+- 3 entries (IRext status 4) produce no frames, and 1 duplicates another, leaving
+  **17 unique remotes**. Remote 2807 is shared by all three brands.
+- 8 LG remotes use the LG 28-bit frame shape already in the catalog (`LG` 1/5).
+  Their bits differ: IRext sends the "state change while on" command nibble
+  (`0x8`) where the catalog's power-on frame sends `0x0`, and mode/fan
+  encodings vary by remote. Checksums are valid.
+- 9 Samsung/Daewoo remotes match no catalog frame shape (100–232 pulses).
+  Samsung's 228-pulse frames look like a 112-bit single section, while
+  IRremoteESP8266 sends multi-section frames.
+- No remote changes its frame for swing with this key choice; swing would need
+  the Swing key and per-remote handling.
+- Graph size is 1.1–3.1 KB of Lua per remote (38.6 KB for the 17). The full set
+  of 547 IRext AC binaries would be roughly 1.2 MB, too much for the Edge
+  package without curation.
 
 ## Why upstream C++ cannot simply be bundled
 
@@ -20,7 +47,9 @@ The upstream IRremoteESP8266 library is LGPL-2.1; arduino-heatpumpir is GPL-2.0.
 
 The driver uses the generated catalog described in [AC protocol coverage](ac-protocol-coverage.md)
 and [the catalog guide](ac-catalog.md): 66 common-state identifiers and 91
-protocol/model variants. The previous handwritten encoder modules and selector
+protocol/model variants, plus 4 experimental variants captured from open
+IRremoteESP8266 pull requests and 10 experimental Samsung/Daewoo remotes
+captured from IRext. The previous handwritten encoder modules and selector
 choices have been removed. Existing stored selections map to catalog variants
 on startup; learned-state capture remains available. The supplied LG remote
 **6711A90006C** is not named by the upstream LG/LG2 model data, so its exact

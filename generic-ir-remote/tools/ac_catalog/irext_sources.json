@@ -1,0 +1,43 @@
+{
+  "note": "Experimental AC encoders captured from IRext (MIT) per-remote AC binaries with tools/ac_catalog/irext_capture.c. Curated: Samsung and Daewoo remotes whose frames match no IRremoteESP8266 catalog frame shape (see docs/protocol-sources.md). Remote 2807 is listed under both brands because IRext assigns it to both.",
+  "core": "471f9688a6639dab16b74c7be26e02a3dbd359b2",
+  "binaries": "irext-binaries_20260929",
+  "brands": [
+    {
+      "protocol": "IREXT_SAMSUNG",
+      "brand": "Samsung",
+      "ko": "삼성",
+      "remotes": [
+        2807,
+        3237,
+        7202,
+        10007,
+        11842,
+        25096
+      ]
+    },
+    {
+      "protocol": "IREXT_DAEWOO",
+      "brand": "Daewoo",
+      "ko": "대우",
+      "remotes": [
+        2807,
+        3022,
+        3327,
+        11272
+      ]
+    }
+  ],
+  "core_sha256": "8978a4948617b0aa4617c27bc4df30ddc924007bbe360af625d324c03125a410",
+  "binary_sha256": {
+    "2807": "e021d58f2f73c5f3809b1b2ddafab3919e95f420a910ecbd0dade1364b22662b",
+    "3022": "43cd8a8b3ce7e8d5bcee605be5f935f40527a5a698ad3a98dac996c1f4227a25",
+    "3237": "c9bbd5b5ae4519dce72a203f6321f6a9e434382cb463c7939e771afc8fef4f87",
+    "3327": "6c989cf30465e78d60622982ae643527cd5c8a4e31a58bfafb3cdff972297018",
+    "7202": "c88a52cbe0eeeabc7113cd4ccf96019e12d58685f4a66e818f0f0fc72170b956",
+    "10007": "ff8ceb1996f6dab49d9d1e64542f16ceeae480dc69c6f1e2bcc818a6ea4b7e03",
+    "11272": "b652eaa6fc18934a12da69cd104034661ffe90e94c758e4a4afe343b56e91ef0",
+    "11842": "61ea7de1e3d24bc157406a9faf26bd5d432c3c58d9972de8798971e208e0d2c1",
+    "25096": "54a6f2a3647316e22631422f414a98fbe389ae80cd69a9b6c2cbd580ba312494"
+  }
+}

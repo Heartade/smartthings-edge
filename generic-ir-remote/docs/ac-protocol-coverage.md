@@ -3,7 +3,12 @@
 Pinned revision: `1e2f0f3ef0a93cbf2a8ddb2e95130f8f4c584b3f`.
 
 All **66 identifiers** listed by upstream `IRac::isProtocolSupported` now have
-generated encoders, covering **91 protocol/model combinations**. See the
+generated encoders, covering **91 protocol/model combinations**. Upstream `master`
+was still at this commit on 2026-12-25. Four more **experimental** choices come from
+open upstream pull requests: Daikin200 (#2300), Islandaire (#2297), Blue Star (#2301)
+and Gree YAPOFB14 (#2298); see the [PR sources](ac-catalog.md#experimental-encoders-from-open-upstream-prs).
+Ten more experimental choices are Samsung and Daewoo remotes captured from IRext;
+see [Experimental IRext remotes](ac-catalog.md#experimental-irext-remotes). See the
 [complete model table](ac-catalog-models.md) and [implementation guide](ac-catalog.md).
 The former 22 handwritten protocol choices are retired from the selector and
 their encoder modules are no longer packaged. Existing saved selections migrate
